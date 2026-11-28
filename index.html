@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <title>Mikey AI — clean audio from any mic</title>
+    <meta
+      name="description"
+      content="Mikey AI cleans up your microphone in real time on the device you already own — no GPU, no subscriptions."
+    />
+    <meta name="theme-color" content="#070b0c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">M</div>
+          <div class="brand-text">
+            <h1>Mikey AI</h1>
+            <p>Any mic. Clean audio.</p>
+          </div>
+        </div>
+        <span class="badge" id="engineBadge">on-device</span>
+      </header>
+
+      <section class="card stage">
+        <canvas id="scope" height="120" aria-label="Live audio waveform"></canvas>
+        <div class="meters">
+          <div class="meter">
+            <span>Mic in</span>
+            <div class="bar"><i id="inBar" class="in"></i></div>
+            <b id="inDb">—</b>
+          </div>
+          <div class="meter">
+            <span>Mikey out</span>
+            <div class="bar"><i id="outBar" class="out"></i></div>
+            <b id="outDb">—</b>
+          </div>
+          <div class="meter">
+            <span>Noise killed</span>
+            <div class="bar"><i id="nrBar" class="nr"></i></div>
+            <b id="nrDb">—</b>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button id="startBtn" class="primary" type="button">Start Mikey</button>
+          <button id="stopBtn" class="ghost" type="button" hidden>Stop</button>
+        </div>
+        <p class="status" id="status">
+          Tap start, allow the microphone, and put headphones on before you listen back.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <label for="strength">Cleanup strength</label>
+          <output id="strengthLabel">Strong</output>
+        </div>
+        <input id="strength" class="range" type="range" min="0" max="3" step="1" value="2" />
+        <div class="row toggles">
+          <button id="bypassBtn" class="toggle" type="button" aria-pressed="false">
+            Bypass · hear raw
+          </button>
+          <button id="monitorBtn" class="toggle" type="button" aria-pressed="false">
+            Listen live
+          </button>
+          <button id="autoBtn" class="toggle on" type="button" aria-pressed="true">
+            Auto level
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <label>Test clip</label>
+          <output id="recTime">00:00</output>
+        </div>
+        <div class="row toggles">
+          <button id="recBtn" class="toggle" type="button">● Record cleaned sound</button>
+        </div>
+        <audio id="player" controls hidden></audio>
+        <a id="download" class="download" download="mikey-clean.webm" hidden
+          >Download the cleaned clip</a
+        >
+      </section>
+
+      <section class="card note">
+        <h2>What you're hearing</h2>
+        <p>
+          Mikey runs on your phone's own CPU — no GPU, no cloud, no model download. It tracks the
+          noise floor of the room (fan, TV, fire crackle, traffic) and pulls it out of the spectrum
+          frame by frame, then lifts presence so a cheap mic still sounds close and clear.
+        </p>
+        <p class="dim">
+          Prototype: this page can't appear as a microphone inside other apps yet. Use it to judge
+          the cleanup, record a clip, and we can wire it into OBS or a native Android build next.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
