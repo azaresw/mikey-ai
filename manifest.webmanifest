@@ -1,0 +1,16 @@
+{
+  "name": "Mikey AI — clean audio from any mic",
+  "short_name": "Mikey AI",
+  "description": "Real-time microphone cleanup that runs on the device you already own.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b0c",
+  "theme_color": "#070b0c",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
